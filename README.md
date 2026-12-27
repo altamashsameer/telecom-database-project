@@ -29,6 +29,17 @@ With Python 3 and the MySQL CLI on your path, verify the exact report output aga
 python3 check_queries.py --login-path=local telecom_demo
 ```
 
+## Integrity audit
+
+`integrity_audit.sql` reports structural and data problems and prints nothing for a check that passes. Load the dump into a disposable schema, then run it:
+
+```sh
+mysql -u root -p telecom_demo < integrity_audit.sql
+python3 check_integrity.py --login-path=local telecom_demo
+```
+
+It currently flags one table without a primary key, five nullable foreign-key columns and three plan names reused across IDs. [integrity_findings.md](integrity_findings.md) explains each finding, what it breaks and its limits. The audit is read-only and the dump is unchanged.
+
 ## What the sample shows
 
 December 2024 has 10 invoices totaling 229.90 in the dump's unspecified currency. There are two open and eight closed support cases. The network report gives average recorded availability and latency by technology, with counts of the readings behind each average. These are a handful of fictional snapshots, so the results do not represent production service levels or customer behavior.
