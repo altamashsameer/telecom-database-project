@@ -29,6 +29,17 @@ With Python 3 and the MySQL CLI on your path, verify the exact report output aga
 python3 check_queries.py --login-path=local telecom_demo
 ```
 
+## Data dictionary
+
+[data_dictionary.md](data_dictionary.md) lists every table with its columns, types, nullability, primary key and foreign keys. It is generated from the dump itself, so it cannot drift from the schema that ships with the project. Regenerate it after any schema change:
+
+```sh
+python3 parse_ddl.py
+python3 -m unittest test_parse_ddl -v
+```
+
+The generator reads only the `CREATE TABLE` statements; it does not connect to a database. It finds 12 tables, 11 foreign keys and the one table without a primary key that the integrity audit flags.
+
 ## Integrity audit
 
 `integrity_audit.sql` reports structural and data problems and prints nothing for a check that passes. Load the dump into a disposable schema, then run it:
